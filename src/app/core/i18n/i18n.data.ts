@@ -61,9 +61,9 @@ export const uk: Dictionary = {
     contact: 'Контакти',
   },
   hero: {
-    role: 'Senior frontend engineer, Angular',
+    role: 'Senior software engineer, Angular\nAI-assisted\u00A0development',
     headline: 'Будую застосунки, яким команда довіряє і які не розвалюються під навантаженням',
-    subline: '6+ років · AdTech / FinTech · Україна',
+    subline: '6+ років · AdTech / FinTech · Менторю\u00A0і\u00A0навчаю · Україна',
   },
   work: {
     heading: 'Вибрані проєкти',
@@ -117,8 +117,8 @@ export const uk: Dictionary = {
     linkedinLink: 'Усі рекомендації на LinkedIn →',
   },
   contact: {
-    heading: 'Let’s talk.',
-    subline: 'Відкрита і до менторства чи допомоги з підготовкою до співбесід.',
+    heading: 'Напишіть мені.',
+    subline: 'Обговоримо вакансії, менторинг, підготовку до співбесід.',
     emailCopied: 'Email скопійовано: kaplunoleksandra@gmail.com',
     form: {
       name: 'Ваше ім’я',
@@ -146,9 +146,9 @@ export const en: Dictionary = {
     contact: 'Contact',
   },
   hero: {
-    role: 'Senior frontend engineer, Angular',
+    role: 'Senior software engineer, Angular\nAI-assisted\u00A0development',
     headline: 'I build Angular apps the team trusts and that hold up under load',
-    subline: '6+ years · AdTech / FinTech · Ukraine',
+    subline: '6+ years · AdTech / FinTech · Mentoring\u00A0&\u00A0teaching · Ukraine',
   },
   work: {
     heading: 'Selected work',
@@ -203,7 +203,7 @@ export const en: Dictionary = {
   },
   contact: {
     heading: 'Let’s talk.',
-    subline: 'Open to mentoring and interview-prep sessions too.',
+    subline: 'Roles, mentoring, interview prep: happy to discuss.',
     emailCopied: 'Email copied: kaplunoleksandra@gmail.com',
     form: {
       name: 'Your name',
