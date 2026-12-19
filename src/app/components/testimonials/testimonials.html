@@ -16,7 +16,16 @@
   </div>
 
   @if (activeTestimonial(); as item) {
-    <div class="testimonials__lightbox" (click)="close()">
+    <div
+      #lightbox
+      class="testimonials__lightbox"
+      role="dialog"
+      aria-modal="true"
+      tabindex="-1"
+      [attr.aria-label]="item.alt"
+      (click)="onBackdropClick($event)"
+      (keydown.escape)="close()"
+    >
       <button type="button" class="testimonials__lightbox-close" (click)="close()" aria-label="Close">
         &times;
       </button>
@@ -26,7 +35,6 @@
         [width]="item.width"
         [height]="item.height"
         [alt]="item.alt"
-        (click)="$event.stopPropagation()"
       />
     </div>
   }
