@@ -1,5 +1,5 @@
 import { NgOptimizedImage } from '@angular/common';
-import { ChangeDetectionStrategy, Component, HostListener, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, HostListener, computed, effect, inject, signal, viewChild } from '@angular/core';
 import { I18nService } from '../../core/i18n/i18n';
 import { ScrollReveal } from '../../core/scroll-reveal/scroll-reveal';
 
@@ -60,12 +60,28 @@ export class Testimonials {
     return index === null ? null : this.testimonials[index];
   });
 
+  private readonly lightbox = viewChild<ElementRef<HTMLElement>>('lightbox');
+  private opener: HTMLElement | null = null;
+
+  constructor() {
+    effect(() => this.lightbox()?.nativeElement.focus());
+  }
+
   open(index: number): void {
+    this.opener = document.activeElement as HTMLElement | null;
     this.activeIndex.set(index);
   }
 
   close(): void {
     this.activeIndex.set(null);
+    this.opener?.focus();
+    this.opener = null;
+  }
+
+  onBackdropClick(event: Event): void {
+    if (event.target === event.currentTarget) {
+      this.close();
+    }
   }
 
   @HostListener('document:keydown.escape')
