@@ -1,5 +1,6 @@
 import { TestBed, ComponentFixture } from '@angular/core/testing';
 import { Testimonials } from './testimonials';
+import { I18nService } from '../../core/i18n/i18n';
 
 describe('Testimonials lightbox focus', () => {
   let fixture: ComponentFixture<Testimonials>;
@@ -68,4 +69,24 @@ describe('Testimonials lightbox focus', () => {
     expect(dialog()).toBeNull();
     expect(document.activeElement).toBe(card);
   });
+});
+
+describe('Testimonials lightbox close button label', () => {
+  for (const [lang, label] of [
+    ['uk', 'Закрити'],
+    ['en', 'Close'],
+  ] as const) {
+    it(`should label the close button in ${lang}`, async () => {
+      const fixture = TestBed.createComponent(Testimonials);
+      const host: HTMLElement = fixture.nativeElement;
+      TestBed.inject(I18nService).lang.set(lang);
+      await fixture.whenStable();
+
+      host.querySelector<HTMLButtonElement>('.testimonials__card')!.click();
+      await fixture.whenStable();
+
+      const closeButton = host.querySelector('.testimonials__lightbox-close');
+      expect(closeButton?.getAttribute('aria-label')).toBe(label);
+    });
+  }
 });

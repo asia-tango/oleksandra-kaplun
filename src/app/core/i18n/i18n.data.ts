@@ -30,6 +30,7 @@ export interface Dictionary {
   testimonials: {
     heading: string;
     linkedinLink: string;
+    closeLabel: string;
   };
   contact: {
     heading: string;
@@ -115,6 +116,7 @@ export const uk: Dictionary = {
   testimonials: {
     heading: 'Рекомендації',
     linkedinLink: 'Усі рекомендації на LinkedIn →',
+    closeLabel: 'Закрити',
   },
   contact: {
     heading: 'Напишіть мені.',
@@ -200,6 +202,7 @@ export const en: Dictionary = {
   testimonials: {
     heading: 'Testimonials',
     linkedinLink: 'All recommendations on LinkedIn →',
+    closeLabel: 'Close',
   },
   contact: {
     heading: 'Let’s talk.',
