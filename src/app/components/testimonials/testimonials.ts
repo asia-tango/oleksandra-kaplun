@@ -2,6 +2,7 @@ import { NgOptimizedImage } from '@angular/common';
 import { ChangeDetectionStrategy, Component, ElementRef, HostListener, computed, effect, inject, signal, viewChild } from '@angular/core';
 import { I18nService } from '../../core/i18n/i18n';
 import { ScrollReveal } from '../../core/scroll-reveal/scroll-reveal';
+import { nextTrappedFocus } from './focus-trap';
 
 interface Testimonial {
   src: string;
@@ -9,6 +10,9 @@ interface Testimonial {
   height: number;
   alt: string;
 }
+
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 @Component({
   selector: 'app-testimonials',
@@ -87,5 +91,17 @@ export class Testimonials {
   @HostListener('document:keydown.escape')
   protected onEscape(): void {
     this.close();
+  }
+
+  @HostListener('document:keydown', ['$event'])
+  protected trapFocus(event: KeyboardEvent): void {
+    const lightbox = this.lightbox()?.nativeElement;
+    if (!lightbox || event.key !== 'Tab' || event.altKey || event.ctrlKey || event.metaKey) {
+      return;
+    }
+
+    event.preventDefault();
+    const focusable = Array.from(lightbox.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR));
+    nextTrappedFocus(focusable, document.activeElement, event.shiftKey)?.focus();
   }
 }
