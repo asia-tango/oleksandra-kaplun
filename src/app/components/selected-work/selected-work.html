@@ -3,7 +3,7 @@
     <h2 class="work__heading">{{ i18n.dict().work.heading }}</h2>
 
     <div class="work__grid">
-      @for (item of i18n.dict().work.items; track item.name; let i = $index) {
+      @for (item of i18n.dict().work.items; track item.id; let i = $index) {
         <article class="work__card" appScrollReveal [style.--card-index]="i">
           <h3 class="work__card-name">{{ item.name }}</h3>
           <p class="work__card-stack">{{ item.stack }}</p>
