@@ -12,6 +12,7 @@ export interface Dictionary {
   work: {
     heading: string;
     items: {
+      id: string;
       name: string;
       stack: string;
       fact: string;
@@ -70,16 +71,19 @@ export const uk: Dictionary = {
     heading: 'Вибрані проєкти',
     items: [
       {
+        id: 'ngrx-patterns-cookbook',
         name: 'NgRx patterns cookbook',
         stack: 'Angular · NgRx · RxJS',
         fact: 'Збірка перевірених на практиці шаблонів стейт-менеджменту для великих команд',
       },
       {
+        id: 'radio-player',
         name: 'Radio player',
         stack: 'Angular · Signals · Web Audio API',
         fact: 'Плеєр інтернет-радіо з живою візуалізацією звуку без сторонніх бібліотек',
       },
       {
+        id: 'portfolio-site',
         name: 'Цей сайт',
         stack: 'Angular · Zoneless · Signal Forms',
         fact: 'Портфоліо-лендінг на чистих сигналах, без Zone.js і зайвих залежностей',
@@ -156,16 +160,19 @@ export const en: Dictionary = {
     heading: 'Selected work',
     items: [
       {
+        id: 'ngrx-patterns-cookbook',
         name: 'NgRx patterns cookbook',
         stack: 'Angular · NgRx · RxJS',
         fact: 'A field-tested collection of state management patterns for larger teams',
       },
       {
+        id: 'radio-player',
         name: 'Radio player',
         stack: 'Angular · Signals · Web Audio API',
         fact: 'An internet radio player with live audio visualization, no third-party libraries',
       },
       {
+        id: 'portfolio-site',
         name: 'This site',
         stack: 'Angular · Zoneless · Signal Forms',
         fact: 'A portfolio landing built on pure signals, no Zone.js and minimal dependencies',
