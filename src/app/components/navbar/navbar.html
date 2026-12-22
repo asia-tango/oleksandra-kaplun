@@ -17,30 +17,19 @@
     </button>
 
     <div class="navbar__links" id="navbar-menu" [class.is-open]="menuOpen()">
-      <a class="navbar__link" href="#projects" (click)="closeMenu()">{{ i18n.dict().nav.work }}</a>
-      <a class="navbar__link" href="#testimonials" (click)="closeMenu()">{{
-        i18n.dict().nav.testimonials
-      }}</a>
-      <a class="navbar__link" href="#contact" (click)="closeMenu()">{{
-        i18n.dict().nav.contact
-      }}</a>
+      @for (link of links; track link.href) {
+        <a class="navbar__link" [href]="link.href" (click)="closeMenu()">
+          <span class="navbar__text" lang="en">{{ link.en }}</span>
+          <span class="navbar__text" lang="uk">{{ link.uk }}</span>
+        </a>
+      }
 
       <div class="navbar__lang" role="group" aria-label="Language">
-        <button
-          type="button"
-          class="navbar__lang-btn"
-          [class.is-active]="i18n.lang() === 'uk'"
-          (click)="i18n.setLang('uk')"
-        >
+        <button type="button" class="navbar__lang-btn" data-lang="uk" (click)="i18n.setLang('uk')">
           UA
         </button>
         <span class="navbar__lang-sep" aria-hidden="true">/</span>
-        <button
-          type="button"
-          class="navbar__lang-btn"
-          [class.is-active]="i18n.lang() === 'en'"
-          (click)="i18n.setLang('en')"
-        >
+        <button type="button" class="navbar__lang-btn" data-lang="en" (click)="i18n.setLang('en')">
           EN
         </button>
       </div>

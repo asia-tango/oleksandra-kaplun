@@ -9,7 +9,6 @@ import {
   required,
   submit,
 } from '@angular/forms/signals';
-import emailjs from '@emailjs/browser';
 import { I18nService } from '../../core/i18n/i18n';
 import { ScrollReveal } from '../../core/scroll-reveal/scroll-reveal';
 import { ToastService } from '../../core/toast/toast';
@@ -71,6 +70,8 @@ export class ContactFooter {
       this.status.set('sending');
 
       try {
+        // Loaded on demand: the library throws on import when localStorage is unavailable.
+        const { default: emailjs } = await import('@emailjs/browser');
         await emailjs.send(
           emailjsConfig.serviceId,
           emailjsConfig.templateId,
