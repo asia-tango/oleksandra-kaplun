@@ -3,6 +3,7 @@
 .contact {
   @include mixins.section-dark;
   @include mixins.reveal-base;
+  overflow-x: clip;
 }
 
 .contact__inner {
