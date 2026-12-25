@@ -40,4 +40,24 @@ describe('Navbar', () => {
       await vi.waitFor(() => expect(document.documentElement.lang).toBe(lang));
     }
   });
+
+  it('shows only the current language and highlights its button', async () => {
+    const visible = (node: Element): boolean => getComputedStyle(node).display !== 'none';
+    const weight = (lang: 'uk' | 'en'): string =>
+      getComputedStyle(element().querySelector(`button[data-lang="${lang}"]`)!).fontWeight;
+
+    for (const [lang, other] of [
+      ['uk', 'en'],
+      ['en', 'uk'],
+    ] as const) {
+      i18n.lang.set(lang);
+      await fixture.whenStable();
+
+      const shown = Array.from(element().querySelectorAll('.navbar__text')).filter(visible);
+
+      expect(shown.map((node) => node.getAttribute('lang'))).toEqual([lang, lang, lang]);
+      expect(weight(lang)).toBe('700');
+      expect(weight(other)).not.toBe('700');
+    }
+  });
 });
