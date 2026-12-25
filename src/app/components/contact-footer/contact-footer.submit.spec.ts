@@ -58,4 +58,23 @@ describe('ContactFooter submit', () => {
     await vi.waitFor(() => expect(query('.contact__success')).not.toBeNull());
     expect(send).toHaveBeenCalledTimes(2);
   });
+
+  it('does not let the browser reload the page', () => {
+    send.mockResolvedValue(undefined);
+    const event = new Event('submit', { cancelable: true });
+
+    query('form')!.dispatchEvent(event);
+
+    expect(event.defaultPrevented).toBe(true);
+    expect(query('form')!.hasAttribute('novalidate')).toBe(true);
+  });
+
+  it('shows the field errors and sends nothing when the form is invalid', async () => {
+    fill('#contact-email', 'not-an-email');
+
+    await clickSubmit();
+
+    expect(query('.contact__error')).not.toBeNull();
+    expect(send).not.toHaveBeenCalled();
+  });
 });

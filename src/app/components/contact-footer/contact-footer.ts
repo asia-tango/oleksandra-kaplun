@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import {
   FormField,
-  FormRoot,
   email,
   form,
   maxLength,
@@ -27,7 +26,7 @@ const MESSAGE_MAX_LENGTH = 2000;
 
 @Component({
   selector: 'app-contact-footer',
-  imports: [ScrollReveal, FormField, FormRoot, Toast],
+  imports: [ScrollReveal, FormField, Toast],
   templateUrl: './contact-footer.html',
   styleUrl: './contact-footer.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -53,7 +52,9 @@ export class ContactFooter {
 
   protected readonly status = signal<SubmitStatus>('idle');
 
-  async onSubmit(honeypot: HTMLInputElement): Promise<void> {
+  async onSubmit(event: Event, honeypot: HTMLInputElement): Promise<void> {
+    event.preventDefault();
+
     if (this.status() === 'sending') {
       return;
     }
