@@ -3,7 +3,6 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { LANG_STORAGE_KEY, resolveLang } from './lang';
 
-// Browsers normalise line endings before hashing an inline script.
 const read = (path: string): string => readFileSync(path, 'utf8').replace(/\r\n/g, '\n');
 
 describe('inline language script in index.html', () => {

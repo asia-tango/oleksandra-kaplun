@@ -86,7 +86,6 @@ export class ContactFooter {
         this.status.set('success');
         this.model.set({ name: '', email: '', message: '' });
       } catch {
-        // Not returned as a form error: that would block the next attempt until a field is edited.
         this.status.set('error');
       }
     });

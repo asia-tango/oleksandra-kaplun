@@ -13,7 +13,6 @@ import { buildNavLinks } from './navbar-links';
 export class Navbar {
   protected readonly i18n = inject(I18nService);
   protected readonly menuOpen = signal(false);
-  // Both languages are rendered; CSS shows the one matching <html lang> before the app boots.
   protected readonly links = buildNavLinks(en.nav, uk.nav);
 
   toggleMenu(): void {
