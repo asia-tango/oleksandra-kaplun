@@ -3,7 +3,6 @@
 .contact {
   @include mixins.section-dark;
   @include mixins.reveal-base;
-  // The off-screen slide-in start position must not widen the page.
   overflow-x: clip;
 }
 
