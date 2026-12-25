@@ -1,7 +1,20 @@
 <!doctype html>
-<html lang="uk">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
+    <!-- Its hash is in the CSP in firebase.json: update both together. -->
+    <script>
+      (function () {
+        var lang;
+        try {
+          lang = localStorage.getItem('lang');
+        } catch (e) {}
+        if (lang !== 'uk' && lang !== 'en') {
+          lang = (navigator.language || '').slice(0, 2).toLowerCase() === 'uk' ? 'uk' : 'en';
+        }
+        document.documentElement.lang = lang;
+      })();
+    </script>
     <title>Oleksandra Kaplun — Senior Frontend Engineer, Angular</title>
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

@@ -68,6 +68,15 @@
   @include mixins.glow-hover-text;
 }
 
+.navbar__text[lang='uk'],
+:host-context(html[lang='uk']) .navbar__text[lang='en'] {
+  display: none;
+}
+
+:host-context(html[lang='uk']) .navbar__text[lang='uk'] {
+  display: inline;
+}
+
 .navbar__lang {
   display: flex;
   align-items: center;
@@ -84,12 +93,13 @@
   opacity: 0.55;
   font-weight: 500;
   @include mixins.glow-hover-text;
+}
 
-  &.is-active {
-    opacity: 1;
-    color: var(--color-accent-deep);
-    font-weight: 700;
-  }
+:host-context(html[lang='en']) .navbar__lang-btn[data-lang='en'],
+:host-context(html[lang='uk']) .navbar__lang-btn[data-lang='uk'] {
+  opacity: 1;
+  color: var(--color-accent-deep);
+  font-weight: 700;
 }
 
 @media (max-width: 720px) {

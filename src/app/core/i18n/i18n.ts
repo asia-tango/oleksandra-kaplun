@@ -1,15 +1,31 @@
 import { computed, effect, inject, Injectable, PLATFORM_ID, signal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { Dictionary, en, uk } from './i18n.data';
+import { Lang, LANG_STORAGE_KEY, resolveLang } from './lang';
 
-export type Lang = 'uk' | 'en';
+export type { Lang };
 
 function detectInitialLang(isBrowser: boolean): Lang {
   if (!isBrowser) {
     return 'en';
   }
-  const browserLang = navigator.language?.slice(0, 2).toLowerCase();
-  return browserLang === 'uk' ? 'uk' : 'en';
+  return resolveLang(readSavedLang(), navigator.language);
+}
+
+function readSavedLang(): string | null {
+  try {
+    return localStorage.getItem(LANG_STORAGE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function saveLang(lang: Lang): void {
+  try {
+    localStorage.setItem(LANG_STORAGE_KEY, lang);
+  } catch {
+    // Storage is unavailable, so the choice lasts only for this visit.
+  }
 }
 
 @Injectable({
@@ -31,6 +47,10 @@ export class I18nService {
   }
 
   setLang(next: Lang): void {
+    if (this.isBrowser) {
+      saveLang(next);
+    }
+
     if (this.lang() === next) {
       return;
     }

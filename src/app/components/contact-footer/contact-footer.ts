@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import {
   FormField,
-  FormRoot,
   email,
   form,
   maxLength,
@@ -9,7 +8,6 @@ import {
   required,
   submit,
 } from '@angular/forms/signals';
-import emailjs from '@emailjs/browser';
 import { I18nService } from '../../core/i18n/i18n';
 import { ScrollReveal } from '../../core/scroll-reveal/scroll-reveal';
 import { ToastService } from '../../core/toast/toast';
@@ -28,7 +26,7 @@ const MESSAGE_MAX_LENGTH = 2000;
 
 @Component({
   selector: 'app-contact-footer',
-  imports: [ScrollReveal, FormField, FormRoot, Toast],
+  imports: [ScrollReveal, FormField, Toast],
   templateUrl: './contact-footer.html',
   styleUrl: './contact-footer.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -54,7 +52,9 @@ export class ContactFooter {
 
   protected readonly status = signal<SubmitStatus>('idle');
 
-  async onSubmit(honeypot: HTMLInputElement): Promise<void> {
+  async onSubmit(event: Event, honeypot: HTMLInputElement): Promise<void> {
+    event.preventDefault();
+
     if (this.status() === 'sending') {
       return;
     }
@@ -71,6 +71,8 @@ export class ContactFooter {
       this.status.set('sending');
 
       try {
+        // Loaded on demand: the library throws on import when localStorage is unavailable.
+        const { default: emailjs } = await import('@emailjs/browser');
         await emailjs.send(
           emailjsConfig.serviceId,
           emailjsConfig.templateId,
@@ -83,10 +85,8 @@ export class ContactFooter {
         );
         this.status.set('success');
         this.model.set({ name: '', email: '', message: '' });
-        return;
       } catch {
         this.status.set('error');
-        return { kind: 'server', message: this.i18n.dict().contact.form.error };
       }
     });
   }

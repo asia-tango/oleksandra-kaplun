@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { I18nService } from '../../core/i18n/i18n';
+import { en, uk } from '../../core/i18n/i18n.data';
+import { buildNavLinks } from './navbar-links';
 
 @Component({
   selector: 'app-navbar',
@@ -11,6 +13,7 @@ import { I18nService } from '../../core/i18n/i18n';
 export class Navbar {
   protected readonly i18n = inject(I18nService);
   protected readonly menuOpen = signal(false);
+  protected readonly links = buildNavLinks(en.nav, uk.nav);
 
   toggleMenu(): void {
     this.menuOpen.update((open) => !open);
