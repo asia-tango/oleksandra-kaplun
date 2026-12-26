@@ -1,15 +1,11 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { I18nService } from '../../core/i18n/i18n';
 import { ScrollReveal } from '../../core/scroll-reveal/scroll-reveal';
 import { cardColumn } from './card-column';
+import { workCards } from './work-cards';
+import { WORK_PROJECTS } from './work-projects';
 
 const WORK_COLUMNS = 3;
-
-interface WorkLink {
-  label: 'Code' | 'Live Demo';
-  href: string;
-  icon: 'github' | 'external';
-}
 
 @Component({
   selector: 'app-selected-work',
@@ -23,15 +19,9 @@ export class SelectedWork {
   protected readonly columns = WORK_COLUMNS;
   protected readonly cardColumn = cardColumn;
 
-  protected readonly workLinks: WorkLink[][] = [
-    [
-      { label: 'Code', href: 'https://github.com/asia-tango/ngrx-patterns-cookbook', icon: 'github' },
-      { label: 'Live Demo', href: 'https://asia-tango.github.io/ngrx-patterns-cookbook/patterns/entity-adapter', icon: 'external' },
-    ],
-    [
-      { label: 'Code', href: 'https://github.com/asia-tango/radio-player', icon: 'github' },
-      { label: 'Live Demo', href: 'https://redwave-fm.web.app/', icon: 'external' },
-    ],
-    [{ label: 'Code', href: 'https://github.com/asia-tango/oleksandra-kaplun', icon: 'github' }],
-  ];
+  private readonly projects = inject(WORK_PROJECTS);
+
+  protected readonly cards = computed(() =>
+    workCards(this.projects, this.i18n.dict().work.items),
+  );
 }
