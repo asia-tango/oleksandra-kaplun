@@ -30,6 +30,7 @@ export interface Dictionary {
     heading: string;
     linkedinLink: string;
     closeLabel: string;
+    alts: Record<'giorgi' | 'olga' | 'diego' | 'dmytro' | 'kateryna', string>;
   };
   contact: {
     heading: string;
@@ -113,6 +114,13 @@ export const uk: Dictionary = {
     heading: 'Рекомендації',
     linkedinLink: 'Усі рекомендації на LinkedIn →',
     closeLabel: 'Закрити',
+    alts: {
+      giorgi: 'Рекомендація від Giorgi Merabishvili, Senior Software Engineer',
+      olga: 'Рекомендація від Ольги Мельнічук, QA Engineer',
+      diego: 'Рекомендація від Diego Garcia, Sr. Director of Engineering @ Boostr',
+      dmytro: 'Рекомендація від Dmytro Nazarenkov, QA Engineer',
+      kateryna: 'Рекомендація від Катерини Кубасової, Back End Developer at Zazmic Inc',
+    },
   },
   contact: {
     heading: 'Напишіть мені.',
@@ -196,6 +204,13 @@ export const en: Dictionary = {
     heading: 'Testimonials',
     linkedinLink: 'All recommendations on LinkedIn →',
     closeLabel: 'Close',
+    alts: {
+      giorgi: 'Recommendation from Giorgi Merabishvili, Senior Software Engineer',
+      olga: 'Recommendation from Olga Melnichuk, QA Engineer',
+      diego: 'Recommendation from Diego Garcia, Sr. Director of Engineering @ Boostr',
+      dmytro: 'Recommendation from Dmytro Nazarenkov, QA Engineer',
+      kateryna: 'Recommendation from Kateryna Kubasova, Back End Developer at Zazmic Inc',
+    },
   },
   contact: {
     heading: 'Let’s talk.',

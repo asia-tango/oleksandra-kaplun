@@ -90,3 +90,30 @@ describe('Testimonials lightbox close button label', () => {
     });
   }
 });
+
+describe('Testimonials alt texts', () => {
+  for (const [lang, prefix] of [
+    ['uk', 'Рекомендація від '],
+    ['en', 'Recommendation from '],
+  ] as const) {
+    it(`should describe cards and the lightbox in ${lang}`, async () => {
+      const fixture = TestBed.createComponent(Testimonials);
+      const host: HTMLElement = fixture.nativeElement;
+      TestBed.inject(I18nService).lang.set(lang);
+      await fixture.whenStable();
+      const cards = Array.from(host.querySelectorAll<HTMLButtonElement>('.testimonials__card'));
+      const labels = cards.map((card) => card.getAttribute('aria-label'));
+
+      expect(labels.every((label) => label?.startsWith(prefix))).toBe(true);
+      expect(new Set(labels).size).toBe(cards.length);
+      expect(cards.map((card) => card.querySelector('img')?.getAttribute('alt'))).toEqual(labels);
+
+      cards[0].click();
+      await fixture.whenStable();
+
+      const dialog = host.querySelector('[role="dialog"]');
+      expect(dialog?.getAttribute('aria-label')).toBe(labels[0]);
+      expect(dialog?.querySelector('img')?.getAttribute('alt')).toBe(labels[0]);
+    });
+  }
+});
