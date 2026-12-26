@@ -49,6 +49,17 @@ describe('SelectedWork', () => {
     }
   });
 
+  it('passes the column count and card positions to the styles', () => {
+    const grid = (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>('.work__grid');
+
+    expect(grid?.style.getPropertyValue('--columns')).toBe('3');
+    expect(cards().map((card) => card.style.getPropertyValue('--card-column'))).toEqual([
+      '0',
+      '1',
+      '2',
+    ]);
+  });
+
   it('reveals a card only once it scrolls into view', async () => {
     const observed = new Map<Element, IntersectionObserverCallback>();
     vi.stubGlobal(

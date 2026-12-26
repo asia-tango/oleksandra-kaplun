@@ -25,7 +25,7 @@ Personal portfolio and landing page. One page, scroll-based, built to try out a 
 
 **Honeypot instead of reCAPTCHA.** No third-party script, no CSP relaxation to allow it, no consent/privacy implications, no extra network request on every page load. A hidden input that real visitors never see or reach by keyboard, checked before the form ever calls EmailJS — it won't stop a targeted attacker, but it kills the generic bot traffic that random contact forms actually get.
 
-**Per-card and per-section `IntersectionObserver` reveal, not a scroll library.** Every element that reveals gets its own directive instance and its own observer - no shared scroll-position math, no dependency on a library's timing assumptions. Where sections need a staggered effect (the three "selected work" cards), that's done as a pure CSS `transition-delay` driven by a `--card-index` custom property rather than a JS-driven stagger timer, so it costs nothing extra at runtime.
+**Per-card and per-section `IntersectionObserver` reveal, not a scroll library.** Every element that reveals gets its own directive instance and its own observer - no shared scroll-position math, no dependency on a library's timing assumptions. Where sections need a staggered effect (the three "selected work" cards), that's done as a pure CSS `transition-delay` driven by a `--card-column` custom property (the card's position within its row) rather than a JS-driven stagger timer, so it costs nothing extra at runtime.
 
 **Static hosting, not SSR at runtime.** The single route prerenders at build time via `@angular/ssr`, and Firebase Hosting just serves the resulting HTML. There's no Node server to keep warm, patch, or pay for — appropriate for a page whose content doesn't change per request.
 

@@ -17,7 +17,7 @@
 
 .work__grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(var(--columns), 1fr);
   gap: var(--space-lg);
 }
 
@@ -99,7 +99,7 @@
   }
 }
 
-// Cards sit in one row on desktop, so their own scroll-reveal triggers fire
+// Cards of a row sit side by side on desktop, so their scroll-reveal triggers fire
 // within a frame of each other — this delay is what turns that into a
 // visible left-to-right stagger. Below 1024px cards stack vertically and
 // already reveal one at a time as the user scrolls to each, so no delay is
@@ -108,7 +108,7 @@
 // fact.
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   .work__card {
-    --reveal-delay: calc(var(--card-index, 0) * 430ms);
+    --reveal-delay: calc(var(--card-column, 0) * 430ms);
     transition-delay: var(--reveal-delay), var(--reveal-delay), 0s, 0s, 0s;
   }
 }
