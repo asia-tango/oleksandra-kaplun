@@ -1,5 +1,6 @@
 import type { WorkProjectId } from '../../components/selected-work/work-projects';
 import type { WorkText } from '../../components/selected-work/work-cards';
+import type { TestimonialId } from './testimonial-id';
 
 export interface Dictionary {
   nav: {
@@ -30,7 +31,7 @@ export interface Dictionary {
     heading: string;
     linkedinLink: string;
     closeLabel: string;
-    alts: Record<'giorgi' | 'olga' | 'diego' | 'dmytro' | 'kateryna', string>;
+    alts: Record<TestimonialId, string>;
   };
   contact: {
     heading: string;

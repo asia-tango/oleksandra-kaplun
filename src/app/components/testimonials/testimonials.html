@@ -4,9 +4,14 @@
 
     <div class="testimonials__scroller">
       @for (item of testimonials; track item.src; let i = $index) {
-        <button type="button" class="testimonials__card" (click)="open(i)" [attr.aria-label]="i18n.dict().testimonials.alts[item.id]">
+        <button type="button" class="testimonials__card" (click)="open(i)" [attr.aria-label]="i18n.dict().testimonials.alts[item.id]" [attr.aria-describedby]="'testimonial-quote-' + item.id">
           <img [ngSrc]="item.src" [width]="item.width" [height]="item.height" [alt]="i18n.dict().testimonials.alts[item.id]" />
         </button>
+        <blockquote class="testimonials__quote" lang="en" [id]="'testimonial-quote-' + item.id">
+          @for (paragraph of quotes[item.id]; track paragraph) {
+            <p>{{ paragraph }}</p>
+          }
+        </blockquote>
       }
     </div>
 
@@ -22,6 +27,7 @@
       role="dialog"
       aria-modal="true"
       tabindex="-1"
+      aria-describedby="testimonial-dialog-quote"
       [attr.aria-label]="i18n.dict().testimonials.alts[item.id]"
       (click)="onBackdropClick($event)"
       (keydown.escape)="close()"
@@ -36,6 +42,11 @@
         [height]="item.height"
         [alt]="i18n.dict().testimonials.alts[item.id]"
       />
+      <blockquote class="testimonials__quote" lang="en" id="testimonial-dialog-quote">
+        @for (paragraph of quotes[item.id]; track paragraph) {
+          <p>{{ paragraph }}</p>
+        }
+      </blockquote>
     </div>
   }
 </section>
