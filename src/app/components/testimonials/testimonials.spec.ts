@@ -117,3 +117,37 @@ describe('Testimonials alt texts', () => {
     });
   }
 });
+
+describe('Testimonials quotes', () => {
+  for (const lang of ['uk', 'en'] as const) {
+    it(`should expose every quote on the card and in the lightbox in ${lang}`, async () => {
+      const fixture = TestBed.createComponent(Testimonials);
+      const host: HTMLElement = fixture.nativeElement;
+      TestBed.inject(I18nService).lang.set(lang);
+      await fixture.whenStable();
+
+      const describedBy = (element: Element | null): HTMLElement =>
+        host.querySelector<HTMLElement>(`[id="${element?.getAttribute('aria-describedby')}"]`)!;
+      const cards = Array.from(host.querySelectorAll<HTMLButtonElement>('.testimonials__card'));
+      expect(cards).toHaveLength(5);
+
+      for (const card of cards) {
+        const quote = describedBy(card);
+
+        expect(quote.textContent?.trim()).toBeTruthy();
+        expect(quote.getAttribute('lang')).toBe('en');
+        expect(card.contains(quote)).toBe(false);
+
+        card.click();
+        await fixture.whenStable();
+        const dialogQuote = describedBy(host.querySelector('[role="dialog"]'));
+
+        expect(dialogQuote.textContent).toBe(quote.textContent);
+        expect(dialogQuote.getAttribute('lang')).toBe('en');
+
+        host.querySelector<HTMLButtonElement>('.testimonials__lightbox-close')!.click();
+        await fixture.whenStable();
+      }
+    });
+  }
+});

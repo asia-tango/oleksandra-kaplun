@@ -1,15 +1,16 @@
 import { NgOptimizedImage } from '@angular/common';
 import { ChangeDetectionStrategy, Component, ElementRef, HostListener, computed, effect, inject, signal, viewChild } from '@angular/core';
 import { I18nService } from '../../core/i18n/i18n';
-import type { Dictionary } from '../../core/i18n/i18n.data';
+import type { TestimonialId } from '../../core/i18n/testimonial-id';
 import { ScrollReveal } from '../../core/scroll-reveal/scroll-reveal';
 import { nextTrappedFocus } from './focus-trap';
+import { TESTIMONIAL_QUOTES } from './testimonial-quotes';
 
 interface Testimonial {
   src: string;
   width: number;
   height: number;
-  id: keyof Dictionary['testimonials']['alts'];
+  id: TestimonialId;
 }
 
 const FOCUSABLE_SELECTOR =
@@ -24,6 +25,7 @@ const FOCUSABLE_SELECTOR =
 })
 export class Testimonials {
   protected readonly i18n = inject(I18nService);
+  protected readonly quotes = TESTIMONIAL_QUOTES;
 
   protected readonly testimonials: Testimonial[] = [
     {
