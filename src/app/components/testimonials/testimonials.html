@@ -19,21 +19,25 @@
       {{ i18n.dict().testimonials.linkedinLink }}
     </a>
   </div>
+</section>
 
-  @if (activeTestimonial(); as item) {
-    <div
-      #lightbox
-      class="testimonials__lightbox"
-      role="dialog"
-      aria-modal="true"
-      tabindex="-1"
-      aria-describedby="testimonial-dialog-quote"
-      [attr.aria-label]="i18n.dict().testimonials.alts[item.id]"
-      (click)="onBackdropClick($event)"
-      (keydown.escape)="close()"
-    >
+@if (activeTestimonial(); as item) {
+  <div
+    #lightbox
+    class="testimonials__lightbox"
+    role="dialog"
+    aria-modal="true"
+    tabindex="-1"
+    aria-describedby="testimonial-dialog-quote"
+    [attr.aria-label]="i18n.dict().testimonials.alts[item.id]"
+    (click)="onBackdropClick($event)"
+    (keydown.escape)="close()"
+  >
+    <div class="testimonials__lightbox-card">
       <button type="button" class="testimonials__lightbox-close" (click)="close()" [attr.aria-label]="i18n.dict().testimonials.closeLabel">
-        &times;
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+          <path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
       </button>
       <img
         class="testimonials__lightbox-img"
@@ -42,11 +46,11 @@
         [height]="item.height"
         [alt]="i18n.dict().testimonials.alts[item.id]"
       />
-      <blockquote class="testimonials__quote" lang="en" id="testimonial-dialog-quote">
-        @for (paragraph of quotes[item.id]; track paragraph) {
-          <p>{{ paragraph }}</p>
-        }
-      </blockquote>
     </div>
-  }
-</section>
+    <blockquote class="testimonials__quote" lang="en" id="testimonial-dialog-quote">
+      @for (paragraph of quotes[item.id]; track paragraph) {
+        <p>{{ paragraph }}</p>
+      }
+    </blockquote>
+  </div>
+}

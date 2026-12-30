@@ -1,4 +1,4 @@
-import { NgOptimizedImage } from '@angular/common';
+import { DOCUMENT, NgOptimizedImage } from '@angular/common';
 import { ChangeDetectionStrategy, Component, ElementRef, HostListener, computed, effect, inject, signal, viewChild } from '@angular/core';
 import { I18nService } from '../../core/i18n/i18n';
 import type { TestimonialId } from '../../core/i18n/testimonial-id';
@@ -25,37 +25,38 @@ const FOCUSABLE_SELECTOR =
 })
 export class Testimonials {
   protected readonly i18n = inject(I18nService);
+  private readonly document = inject(DOCUMENT);
   protected readonly quotes = TESTIMONIAL_QUOTES;
 
   protected readonly testimonials: Testimonial[] = [
     {
       src: '/images/testimonials/testimonial-1-giorgi.png',
-      width: 1151,
+      width: 946,
       height: 332,
       id: 'giorgi',
     },
     {
       src: '/images/testimonials/testimonial-2-olga.png',
-      width: 1151,
-      height: 653,
+      width: 946,
+      height: 332,
       id: 'olga',
     },
     {
       src: '/images/testimonials/testimonial-3-diego.png',
-      width: 1151,
-      height: 544,
+      width: 946,
+      height: 332,
       id: 'diego',
     },
     {
       src: '/images/testimonials/testimonial-4-dmytro.png',
-      width: 1151,
-      height: 343,
+      width: 946,
+      height: 332,
       id: 'dmytro',
     },
     {
       src: '/images/testimonials/testimonial-5-kateryna.png',
-      width: 1151,
-      height: 325,
+      width: 946,
+      height: 332,
       id: 'kateryna',
     },
   ];
@@ -72,6 +73,15 @@ export class Testimonials {
 
   constructor() {
     effect(() => this.lightbox()?.nativeElement.focus());
+    effect((onCleanup) => {
+      if (!this.activeTestimonial()) {
+        return;
+      }
+
+      const { style } = this.document.documentElement;
+      style.overflow = 'hidden';
+      onCleanup(() => (style.overflow = ''));
+    });
   }
 
   open(index: number): void {

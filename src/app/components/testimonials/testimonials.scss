@@ -77,9 +77,14 @@
   background: rgba(0, 0, 0, 0.85);
 }
 
+.testimonials__lightbox-card {
+  --close-size: 2.5rem;
+  position: relative;
+}
+
 .testimonials__lightbox-img {
   max-width: min(92vw, 72rem);
-  max-height: 90vh;
+  max-height: calc(100dvh - 2 * (var(--close-size) + var(--space-md)));
   width: auto;
   height: auto;
   border-radius: var(--radius-sm);
@@ -87,18 +92,16 @@
 
 .testimonials__lightbox-close {
   position: absolute;
-  top: var(--space-md);
-  right: var(--space-md);
-  width: 2.5rem;
-  height: 2.5rem;
+  bottom: calc(100% + var(--space-xs));
+  right: 0;
+  width: var(--close-size);
+  height: var(--close-size);
   display: flex;
   align-items: center;
   justify-content: center;
   border: 1px solid var(--color-border-on-dark);
   border-radius: 50%;
   color: var(--color-paper);
-  font-size: 1.5rem;
-  line-height: 1;
   @include mixins.glow-hover;
 }
 
