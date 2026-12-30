@@ -151,3 +151,71 @@ describe('Testimonials quotes', () => {
     });
   }
 });
+
+describe('Testimonials lightbox layout', () => {
+  let fixture: ComponentFixture<Testimonials>;
+  let host: HTMLElement;
+
+  const root = document.documentElement;
+  const find = (selector: string) => host.querySelector<HTMLElement>(selector);
+
+  beforeEach(async () => {
+    fixture = TestBed.createComponent(Testimonials);
+    host = fixture.nativeElement;
+    await fixture.whenStable();
+    find('.testimonials__card')!.click();
+    await fixture.whenStable();
+  });
+
+  it('should render the dialog outside the transformed section', () => {
+    expect(find('section [role="dialog"]')).toBeNull();
+    expect(find('[role="dialog"]')).not.toBeNull();
+  });
+
+  it('should keep the close button with the card and close on click', async () => {
+    const card = find('.testimonials__lightbox-card');
+
+    expect(card).not.toBeNull();
+    expect(card!.querySelector('.testimonials__lightbox-img')).not.toBeNull();
+    expect(card!.querySelector('.testimonials__lightbox-close svg')).not.toBeNull();
+
+    find('.testimonials__lightbox-close')!.click();
+    await fixture.whenStable();
+
+    expect(find('[role="dialog"]')).toBeNull();
+  });
+
+  it('should close on a backdrop click but not on a card click', async () => {
+    find('.testimonials__lightbox-img')!.click();
+    await fixture.whenStable();
+    expect(find('[role="dialog"]')).not.toBeNull();
+
+    find('[role="dialog"]')!.click();
+    await fixture.whenStable();
+    expect(find('[role="dialog"]')).toBeNull();
+  });
+
+  it('should lock page scrolling only while open', async () => {
+    expect(root.style.overflow).toBe('hidden');
+
+    find('.testimonials__lightbox-close')!.click();
+    await fixture.whenStable();
+
+    expect(root.style.overflow).toBe('');
+  });
+
+  it('should unlock page scrolling when destroyed while open', () => {
+    fixture.destroy();
+
+    expect(root.style.overflow).toBe('');
+  });
+
+  it('should declare the real image dimensions', () => {
+    const images = Array.from(host.querySelectorAll('img'));
+
+    expect(images).toHaveLength(6);
+    for (const image of images) {
+      expect([image.getAttribute('width'), image.getAttribute('height')]).toEqual(['946', '332']);
+    }
+  });
+});
